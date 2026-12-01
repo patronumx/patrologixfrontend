@@ -135,7 +135,7 @@ const Pricing = () => {
         },
         {
             q: 'How does the Excel bulk import work?',
-            a: 'Upload standard Excel files (.xlsx) with patient data. Our smart parser auto-detects common column names like "Patient Name", "Claim ID", "Payer", and "DOS". All uploads are atomic — if any row fails validation, the entire batch is rolled back with per-row error reporting.'
+            a: 'Upload standard Excel files (.xlsx) with patient data. Our smart parser auto-detects common column names like "Patient Name", "Claim ID", "Payer", "DOS" and "Service Date". Each row is validated on its own: valid rows are imported, and rows with problems (such as a duplicate Claim ID) are skipped and reported back with their row number.'
         },
         {
             q: 'What support is included?',
@@ -305,7 +305,7 @@ const Pricing = () => {
                                     <tbody>
                                         {[
                                             { feat: 'Staff Users', s: '15', p: '50', e: 'Unlimited' },
-                                            { feat: 'Claims / Month', s: 'Unlimited', p: 'Unlimited', e: 'Unlimited' },
+                                            { feat: 'Claims / Month', s: '1,000', p: '10,000', e: 'Unlimited' },
                                             { feat: 'Automated Workflow', s: true, p: true, e: true },
                                             { feat: 'Excel Bulk Import', s: true, p: true, e: true },
                                             { feat: 'Role-Based Dashboards', s: '3 roles', p: 'All 5 roles', e: 'All 5 roles' },
