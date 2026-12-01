@@ -45,7 +45,7 @@ const Login = () => {
         try {
             await login(username, password);
             navigate('/staff-access');
-        } catch (err) {
+        } catch {
             setError('Operational Identity Verification Failed. Invalid Access Tokens.');
         } finally {
             setIsLoading(false);

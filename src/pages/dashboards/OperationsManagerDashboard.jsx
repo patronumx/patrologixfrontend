@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
     Upload,
     FileSpreadsheet,
@@ -25,6 +25,22 @@ const OperationsManagerDashboard = () => {
     const [file, setFile] = useState(null);
     const [uploading, setUploading] = useState(false);
     const [uploadStatus, setUploadStatus] = useState(null);
+    const [summary, setSummary] = useState(null);
+
+    const loadSummary = useCallback(async () => {
+        try {
+            const res = await jobService.getSummary();
+            setSummary(res.data);
+        } catch (err) {
+            console.error('Failed to load summary', err);
+        }
+    }, []);
+
+    useEffect(() => {
+        loadSummary();
+    }, [loadSummary]);
+
+    const fmt = (n) => (summary ? Number(n).toLocaleString() : '—');
 
     const handleDrag = (e) => {
         e.preventDefault();
@@ -83,6 +99,7 @@ const OperationsManagerDashboard = () => {
                 details: response.data.warnings || []
             });
             setFile(null);
+            loadSummary();
         } catch (error) {
             const errorMsg = error.response?.data?.error || "Signal Interruption. Verification failed.";
             setUploadStatus({ type: 'error', message: errorMsg });
@@ -110,7 +127,7 @@ const OperationsManagerDashboard = () => {
                         <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em]">
-                                Managing: <span className="text-slate-900">12 Primary Staff Nodes</span>
+                                Managing: <span className="text-slate-900">{summary ? summary.staff_count : '—'} Staff Members</span>
                             </p>
                         </div>
                     </div>
@@ -126,10 +143,10 @@ const OperationsManagerDashboard = () => {
             {/* High-Impact Stat Matrix */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {[
-                    { label: 'Network Signals', val: '1,284', icon: <Activity />, color: 'primary' },
-                    { label: 'Ingestion Delta', val: '98.4%', icon: <CloudUpload />, color: 'emerald' },
-                    { label: 'Node Latency', val: '0.8s', icon: <Layers />, color: 'amber' },
-                    { label: 'Processor Load', val: '14%', icon: <Activity />, color: 'blue' }
+                    { label: 'Total Jobs', val: fmt(summary?.total), icon: <Database />, color: 'primary' },
+                    { label: 'Active Jobs', val: fmt(summary?.active), icon: <Activity />, color: 'blue' },
+                    { label: 'Completion Rate', val: summary ? `${summary.completion_rate}%` : '—', icon: <CheckCircle />, color: 'emerald' },
+                    { label: 'Escalated', val: fmt(summary?.escalated), icon: <AlertCircle />, color: 'amber' }
                 ].map((stat, i) => (
                     <div key={i} className="stat-card group hover:scale-[1.02] transition-all duration-500">
                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">{stat.label}</p>

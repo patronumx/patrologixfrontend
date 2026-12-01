@@ -4,6 +4,7 @@ import { authService } from '../services/api';
 
 const AuthContext = createContext(undefined);
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook is intentionally co-located with its provider
 export const useAuth = () => {
     const context = useContext(AuthContext);
     if (context === undefined) {
@@ -52,6 +53,8 @@ export const AuthProvider = ({ children }) => {
     };
 
     useEffect(() => {
+        // Restore the session from stored tokens once on mount
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         checkAuthStatus();
     }, []);
 

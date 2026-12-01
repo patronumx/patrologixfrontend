@@ -49,7 +49,7 @@ const AdminLogin = () => {
             } else {
                 setError('PERMISSION DENIED: Identity mismatch for secure nexus.');
             }
-        } catch (err) {
+        } catch {
             setError('ACCESS RESTRICTED: Invalid authorization tokens.');
         } finally {
             setIsLoading(false);

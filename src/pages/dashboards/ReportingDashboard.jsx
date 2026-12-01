@@ -22,7 +22,6 @@ import {
 import NexalithLogo from '../../components/NexalithLogo';
 
 const ReportingDashboard = () => {
-    const [jobs, setJobs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [metrics, setMetrics] = useState({});
 
@@ -31,7 +30,6 @@ const ReportingDashboard = () => {
         try {
             const response = await jobService.getJobs();
             const allJobs = response.data;
-            setJobs(allJobs);
             calculateMetrics(allJobs);
         } catch (err) {
             console.error("Error fetching data", err);

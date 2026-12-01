@@ -121,7 +121,7 @@ export const jobService = {
         });
     },
     getJobs: async (params) => {
-        return api.get('/jobs/', { params });
+        return api.get('/jobs/', { params: { page_size: 1000, ...params } });
     },
     acceptTask: async (jobId) => {
         return api.post(`/jobs/${jobId}/accept-task/`);
@@ -152,6 +152,9 @@ export const jobService = {
     },
     closeJob: async (jobId, reason) => {
         return api.post(`/jobs/${jobId}/close_job/`, { reason });
+    },
+    getSummary: async () => {
+        return api.get('/jobs/summary/');
     },
     getStuckJobs: async () => {
         return api.get('/jobs/stuck_jobs/');

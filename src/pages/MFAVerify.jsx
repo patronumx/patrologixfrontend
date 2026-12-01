@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import useAuth from '../hooks/useAuth';
 import api from '../api/axiosClient';
 import { useNavigate } from 'react-router-dom';
 
 const MFAVerify = () => {
   const [token, setToken] = useState('');
   const [error, setError] = useState(null);
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   const handleVerify = async (e) => {
@@ -14,7 +12,7 @@ const MFAVerify = () => {
     try {
       await api.post('/api/mfa/verify/', { otp_token: token });
       navigate('/dashboard'); // Success redirect
-    } catch (err) {
+    } catch {
       setError('Invalid OTP code. Please try again.');
     }
   };

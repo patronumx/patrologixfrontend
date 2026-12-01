@@ -10,7 +10,6 @@ import {
     ArrowRight,
     ShieldCheck
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import ChangePasswordModal from '../components/ChangePasswordModal';
 import NexalithLogo from '../components/NexalithLogo';
 import { authService, jobService } from '../services/api';
@@ -18,38 +17,34 @@ import { useEffect } from 'react';
 import JobDetailModal from '../components/JobDetailModal';
 
 const AdminPortal = () => {
-    const navigate = useNavigate();
     const [isChangePassOpen, setIsChangePassOpen] = useState(false);
     const [view, setView] = useState('health'); // health, users, jobs
     const [users, setUsers] = useState([]);
     const [jobs, setJobs] = useState([]);
-    const [loading, setLoading] = useState(false);
     const [selectedJob, setSelectedJob] = useState(null);
     const [newUserModal, setNewUserModal] = useState(false);
     const [newUser, setNewUser] = useState({ username: '', email: '', role: 'billing', full_name: '', password: '' });
 
-    useEffect(() => {
-        if (view === 'users') fetchUsers();
-        if (view === 'jobs') fetchJobs();
-    }, [view]);
-
     const fetchUsers = async () => {
-        setLoading(true);
         try {
             const response = await authService.getUsers();
             setUsers(response.data);
         } catch (err) { console.error("Identity fetch failed", err); }
-        setLoading(false);
     };
 
     const fetchJobs = async () => {
-        setLoading(true);
         try {
             const response = await jobService.getJobs();
             setJobs(response.data);
         } catch (err) { console.error("Global trace fetch failed", err); }
-        setLoading(false);
     };
+
+    useEffect(() => {
+        // Load data for the selected tab (fetches are async; state updates happen after the request)
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (view === 'users') fetchUsers();
+        if (view === 'jobs') fetchJobs();
+    }, [view]);
 
     const handleCreateUser = async (e) => {
         e.preventDefault();

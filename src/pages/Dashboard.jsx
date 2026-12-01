@@ -21,6 +21,8 @@ const Dashboard = () => {
     // Reset dashboard state when user changes (different user logs in)
     useEffect(() => {
         if (user?.id && user.id !== prevUserIdRef.current) {
+            // Reset view state when a different user signs in
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setActiveView('dashboard');
             setAuditDept(null);
             setIsChangePassOpen(false);
